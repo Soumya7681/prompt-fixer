@@ -31,6 +31,7 @@ From a Claude Code session, add this repo as a marketplace and install:
 Then check it loaded:
 
 ```
+/reload-plugins # to reload the plugins
 /help          # /fix-prompt should appear
 /plugin        # prompt-fixer should be listed/enabled
 ```
