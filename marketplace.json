@@ -1,0 +1,13 @@
+{
+  "name": "prompt-fixer-marketplace",
+  "owner": {
+    "name": "max"
+  },
+  "plugins": [
+    {
+      "name": "prompt-fixer",
+      "source": "./",
+      "description": "Cleans up rough prompts before Claude acts on them."
+    }
+  ]
+}
