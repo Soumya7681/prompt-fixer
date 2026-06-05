@@ -3,9 +3,9 @@
 # prompt-fixer — UserPromptSubmit hook
 #
 # Fires on every prompt but only ACTS when the prompt looks rough. When it does,
-# it injects a short nudge (as additionalContext) telling Claude to apply the
+# it injects a short nudge (as additionalContext) telling the assistant to apply the
 # prompt-fixer skill. It NEVER blocks, discards, or rewrites the prompt — the
-# worst case is Claude proceeds with the original text.
+# worst case is the assistant proceeds with the original text.
 #
 # Reads the UserPromptSubmit JSON payload on stdin; emits structured JSON on
 # stdout (exit 0). Degrades silently if `jq` is unavailable.

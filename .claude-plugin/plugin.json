@@ -1,6 +1,6 @@
 {
   "name": "prompt-fixer",
-  "description": "Cleans up rough prompts before Claude acts on them: fixes typos, expands terse asks, repairs broken {{template}} placeholders, and strips filler openers. Includes a /fix-prompt command, an auto-invokable skill, and a non-blocking UserPromptSubmit nudge.",
+  "description": "Cleans up rough prompts before the assistant acts on them: fixes typos, expands terse asks, repairs broken {{template}} placeholders, and strips filler openers. Includes a /fix-prompt command, an auto-invokable skill, and a non-blocking UserPromptSubmit nudge.",
   "version": "1.0.0",
   "author": {
     "name": "max"

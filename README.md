@@ -1,22 +1,24 @@
-# prompt-fixer (Claude Code plugin)
+# prompt-fixer (Claude Code & Antigravity plugin)
 
-Cleans up rough prompts before Claude acts on them: fixes typos, expands terse
+Cleans up rough prompts before the assistant acts on them: fixes typos, expands terse
 asks into clear instructions, repairs broken `{{template}}` placeholders, and
 strips filler openers like "can you / please".
 
-Unlike the original CLI, all the actual fixing is done by **Claude's own
-judgment** — there's no Node engine to install. The plugin just gives Claude the
+Unlike the original CLI, all the actual fixing is done by **the AI's own
+judgment** — there's no Node engine to install. The plugin just gives the assistant the
 methodology and knows when to apply it.
 
 ## What's inside
 
 | Component | What it does |
 |-----------|-------------|
-| **Skill** `prompt-fixer` | The fixing methodology. Claude auto-invokes it when a prompt looks rough. |
+| **Skill** `prompt-fixer` | The fixing methodology. Auto-invoked when a prompt looks rough. |
 | **Command** `/fix-prompt <prompt>` | On-demand. Shows `ORIGINAL` → `FIXED` → list of changes, then asks before acting. |
-| **Hook** `UserPromptSubmit` | A lightweight shell pre-filter. Fires only when a prompt looks rough (typos, filler opener, vague one/two-word ask, or unclosed `{{`) and nudges Claude to apply the skill. **Never blocks or rewrites** your prompt. |
+| **Hook** `UserPromptSubmit` | A lightweight shell pre-filter. Fires only when a prompt looks rough (typos, filler opener, vague one/two-word ask, or unclosed `{{`) and nudges the assistant to apply the skill. **Never blocks or rewrites** your prompt. |
 
 ## Install
+
+### For Claude Code
 
 From a Claude Code session, add this repo as a marketplace and install:
 
@@ -28,10 +30,22 @@ From a Claude Code session, add this repo as a marketplace and install:
 > Installing from a local clone instead? Point `marketplace add` at the
 > checkout directory: `/plugin marketplace add /path/to/prompt-fixer`.
 
+### For Antigravity (agy)
+
+Run the following from your terminal:
+
+```
+agy plugin install Soumya7681/prompt-fixer
+```
+
+> Installing from a local clone instead? Run: `agy plugin install /path/to/prompt-fixer`
+
+### Verification
+
 Then check it loaded:
 
 ```
-/reload-plugins # to reload the plugins
+/reload-plugins # to reload the plugins (Claude Code only)
 /help          # /fix-prompt should appear
 /plugin        # prompt-fixer should be listed/enabled
 ```
@@ -48,10 +62,10 @@ genrate tests
 
 ## How "auto" mode works (and its limit)
 
-A Claude Code `UserPromptSubmit` hook is a shell command. It **cannot** silently
+A `UserPromptSubmit` hook is a shell command. It **cannot** silently
 rewrite the text in your input box — it can only add context or block. So this
 plugin's hook detects rough prompts and injects a one-line instruction asking
-Claude to apply the `prompt-fixer` skill before answering. Claude does the
+the assistant to apply the `prompt-fixer` skill before answering. The assistant does the
 rewriting in its reasoning and acts on the cleaned version (noting the
 interpretation when it meaningfully changed your ask).
 
