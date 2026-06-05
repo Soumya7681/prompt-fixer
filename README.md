@@ -34,11 +34,11 @@ From a Claude Code session, add this repo as a marketplace and install:
 
 Run the following from your terminal:
 
+```bash
+git clone https://github.com/Soumya7681/prompt-fixer.git
+cd prompt-fixer
+agy plugin install .
 ```
-agy plugin install Soumya7681/prompt-fixer
-```
-
-> Installing from a local clone instead? Run: `agy plugin install /path/to/prompt-fixer`
 
 ### Verification
 
